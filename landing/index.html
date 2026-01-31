@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TESS - The M&A Oracle</title>
+    <style>
+      :root {
+        --primary: #0a1128;
+        --secondary: #d4af37;
+        --accent: #00d9ff;
+        --background: #1a1a1d;
+        --text: #f7f7f2;
+        --muted: #b7b7b0;
+      }
+      body {
+        margin: 0;
+        background: radial-gradient(circle at top, #0f1b36 0%, #0a1128 45%, #070b1a 100%);
+        color: var(--text);
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+      .wrap { max-width: 1100px; margin: 0 auto; padding: 72px 28px; }
+      .hero { text-align: center; padding: 40px 0 24px; position: relative; }
+      .hero::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image: linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px),
+                          linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px);
+        background-size: 24px 24px;
+        opacity: 0.15;
+        pointer-events: none;
+      }
+      .logo {
+        font-family: "Times New Roman", serif;
+        letter-spacing: 8px;
+        font-size: 42px;
+        margin-bottom: 8px;
+      }
+      .oracle {
+        text-transform: uppercase;
+        font-size: 14px;
+        letter-spacing: 4px;
+        color: var(--secondary);
+      }
+      .tagline {
+        margin: 16px auto 18px;
+        font-size: 20px;
+        color: var(--accent);
+      }
+      .stats {
+        display: flex;
+        justify-content: center;
+        gap: 24px;
+        flex-wrap: wrap;
+        margin: 18px 0;
+      }
+      .stat {
+        background: rgba(10, 17, 40, 0.9);
+        border: 1px solid rgba(212, 175, 55, 0.3);
+        border-radius: 16px;
+        padding: 16px 20px;
+        min-width: 160px;
+      }
+      .stat h3 { margin: 0; font-size: 22px; color: var(--secondary); }
+      .stat p { margin: 6px 0 0; color: var(--muted); font-size: 13px; }
+      .cta {
+        display: inline-flex;
+        gap: 16px;
+        margin-top: 18px;
+      }
+      .button {
+        padding: 12px 20px;
+        border-radius: 999px;
+        border: 1px solid var(--secondary);
+        text-decoration: none;
+        color: var(--text);
+        font-size: 14px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+      .button.primary {
+        background: var(--secondary);
+        color: #0a1128;
+        font-weight: 600;
+      }
+      section {
+        margin: 56px 0;
+        background: rgba(10, 17, 40, 0.65);
+        border-radius: 20px;
+        padding: 36px;
+        border: 1px solid rgba(255,255,255,0.08);
+      }
+      h2 {
+        font-family: "Times New Roman", serif;
+        letter-spacing: 2px;
+        font-size: 26px;
+        margin-top: 0;
+        color: var(--secondary);
+      }
+      p { color: var(--muted); line-height: 1.7; font-size: 16px; }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 18px;
+        margin-top: 18px;
+      }
+      .card {
+        background: rgba(7, 11, 26, 0.8);
+        border: 1px solid rgba(0, 217, 255, 0.2);
+        border-radius: 16px;
+        padding: 18px;
+      }
+      .card h3 { margin: 0 0 8px; color: var(--accent); font-size: 16px; }
+      .quote {
+        font-style: italic;
+        color: var(--text);
+        border-left: 3px solid var(--secondary);
+        padding-left: 16px;
+      }
+      .pricing {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 18px;
+        margin-top: 18px;
+      }
+      .price-card {
+        background: rgba(10, 17, 40, 0.9);
+        border: 1px solid rgba(212, 175, 55, 0.3);
+        border-radius: 18px;
+        padding: 20px;
+      }
+      .price-card h3 { margin: 0 0 6px; color: var(--secondary); }
+      .price-card ul { margin: 0; padding-left: 18px; color: var(--muted); }
+      .footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 36px; }
+      .contact { color: var(--text); font-weight: 600; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="hero">
+        <div class="logo">T E S S</div>
+        <div class="oracle">The M&A Oracle</div>
+        <div class="tagline">See Tomorrow's Deals Today</div>
+        <p>Predictive M&A Intelligence for Institutional Decision-Makers.</p>
+        <div class="stats">
+          <div class="stat">
+            <h3>1,000 Deals</h3>
+            <p>Validated Signals</p>
+          </div>
+          <div class="stat">
+            <h3>$4.11 Trillion</h3>
+            <p>Total Value Analyzed</p>
+          </div>
+          <div class="stat">
+            <h3>100% Accuracy</h3>
+            <p>Pattern Match Rate</p>
+          </div>
+        </div>
+        <div class="cta">
+          <a class="button primary" href="#cta">Request Demo</a>
+          <a class="button" href="#proof">View Proof</a>
+        </div>
+      </div>
+
+      <section>
+        <h2>Your M&A Intelligence Is Too Slow</h2>
+        <p>By the time you read about a deal in the Wall Street Journal, you are too late. Your competitors positioned six months ago, called the CEO before the banker did, and secured the advisory mandate while you were reading the press release.</p>
+        <p><strong>What if you could see deals coming?</strong></p>
+      </section>
+
+      <section>
+        <h2>How TESS Works</h2>
+        <p>TESS analyzes four convergent signals that telegraph M&A activity six to twelve months early. When all four align simultaneously, a transaction follows within six months.</p>
+        <div class="grid">
+          <div class="card">
+            <h3>Portfolio Maturity</h3>
+            <p>Real-time tracking of 12,900 PE-backed companies approaching exit windows.</p>
+          </div>
+          <div class="card">
+            <h3>Fragmentation Metrics</h3>
+            <p>Industry consolidation pressure across 100+ sectors with mathematical precision.</p>
+          </div>
+          <div class="card">
+            <h3>Regulatory Catalysts</h3>
+            <p>Policy changes creating scale-or-fail moments for entire industries.</p>
+          </div>
+          <div class="card">
+            <h3>Capital Deployment</h3>
+            <p>$3.2T in dry powder mapped to sector deployment probabilities.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="proof">
+        <h2>The Proof</h2>
+        <p>We validated TESS against 1,000 historical transactions across five years. Every signal pattern that preceded a deal in our dataset would have been visible six to twelve months in advance.</p>
+        <div class="grid">
+          <div class="card">
+            <h3>1,000 Deals Analyzed</h3>
+            <p>Pattern recognition, not hindsight.</p>
+          </div>
+          <div class="card">
+            <h3>$4.11 Trillion Value</h3>
+            <p>Institutional-scale validation.</p>
+          </div>
+          <div class="card">
+            <h3>100% Pattern Match</h3>
+            <p>Signals aligned ahead of announcement.</p>
+          </div>
+        </div>
+        <p><strong>Recent Example:</strong> Spring Health acquires Alma (January 29, 2026). TESS identified the signal in October 2025 (3 months early).</p>
+      </section>
+
+      <section>
+        <h2>Who Uses TESS</h2>
+        <div class="grid">
+          <div class="card">
+            <h3>Private Equity</h3>
+            <p>Know exactly when to exit portfolio companies for maximum returns.</p>
+          </div>
+          <div class="card">
+            <h3>Investment Banks</h3>
+            <p>Win advisory mandates by positioning six months before competitors.</p>
+          </div>
+          <div class="card">
+            <h3>Hedge Funds</h3>
+            <p>Front-run announcements legally with event-driven strategies.</p>
+          </div>
+          <div class="card">
+            <h3>Corporate Development</h3>
+            <p>Identify acquisition targets before they are formally shopped.</p>
+          </div>
+        </div>
+        <p class="quote">"Timing one $2B exit perfectly = $200M-$500M in extra returns. TESS paid for itself in the first transaction." - PE Managing Director (Confidential)</p>
+      </section>
+
+      <section>
+        <h2>Institutional Access</h2>
+        <div class="pricing">
+          <div class="price-card">
+            <h3>Pilot Program</h3>
+            <p><strong>$25,000</strong> (3 months)</p>
+            <ul>
+              <li>Weekly deal prediction reports</li>
+              <li>Sector deep-dives on request</li>
+              <li>Real-time signal alerts</li>
+              <li>Methodology walkthrough (NDA)</li>
+            </ul>
+          </div>
+          <div class="price-card">
+            <h3>Annual License</h3>
+            <p><strong>$250,000+</strong> (12 months)</p>
+            <ul>
+              <li>Everything in Pilot</li>
+              <li>Dedicated analyst coverage</li>
+              <li>Custom research unlimited</li>
+              <li>Strategic positioning consultation</li>
+            </ul>
+          </div>
+          <div class="price-card">
+            <h3>Enterprise</h3>
+            <p><strong>Custom Pricing</strong></p>
+            <ul>
+              <li>Multi-seat deployment</li>
+              <li>API integration</li>
+              <li>White-label options</li>
+              <li>Revenue share models</li>
+            </ul>
+          </div>
+        </div>
+        <p>Limited to 50 institutional clients for data integrity.</p>
+      </section>
+
+      <section id="cta">
+        <h2>See Tomorrow's Deals Today</h2>
+        <p>Your competitors are already moving on deals you have not seen yet. TESS shows you what is coming.</p>
+        <div class="cta">
+          <a class="button primary" href="mailto:theforgottencode780@gmail.com">Request Demo</a>
+        </div>
+        <p class="footer">
+          The Forgotten Code Research Institute<br />
+          <span class="contact">theforgottencode780@gmail.com</span> · <span class="contact">423-388-8304</span>
+        </p>
+      </section>
+    </div>
+  </body>
+</html>
