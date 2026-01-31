@@ -30,17 +30,17 @@ APP_API_KEYS = os.getenv("APP_API_KEYS", "")
 ORG_API_KEYS = os.getenv("ORG_API_KEYS", "")
 MAX_PAGE_SIZE = int(os.getenv("MAX_PAGE_SIZE", "1000"))
 ADMIN_API_KEY = os.getenv("ADMIN_API_KEY", "")
-DATA_DIR = Path(os.getenv("DATA_DIR", "/Users/jenniferwest/Downloads/files (48)"))
+DATA_DIR = Path(os.getenv("DATA_DIR", "/app/data"))
 TRACKER_FILE = os.getenv("TRACKER_FILE", "TESS_McGill_Tracker_v3.xlsx")
 TRACKER_EXPANDED_FILE = os.getenv("TRACKER_EXPANDED_FILE", "TESS_McGill_Tracker_v3_EXPANDED.xlsx")
 BACKTEST_VALIDATION_FILE = os.getenv("BACKTEST_VALIDATION_FILE", "TESS_McGill_Backtest_Validation.xlsx")
 BACKTEST_100_FILE = os.getenv("BACKTEST_100_FILE", "TESS_McGill_100_Case_Backtest.xlsx")
 SIGNING_SECRET = os.getenv("SIGNING_SECRET", "")
-AUDIT_LOG_PATH = Path(os.getenv("AUDIT_LOG_PATH", "/Users/jenniferwest/Downloads/files/audit.log"))
+AUDIT_LOG_PATH = Path(os.getenv("AUDIT_LOG_PATH", "/app/data/audit.log"))
 LICENSE_LIMITS = os.getenv("LICENSE_LIMITS", "")
 LICENSE_WINDOW = os.getenv("LICENSE_WINDOW", "month").lower()
-DB_PATH = Path(os.getenv("DB_PATH", "/Users/jenniferwest/Downloads/files/tess.db"))
-LANDING_PATH = Path(os.getenv("LANDING_PATH", "/Users/jenniferwest/Downloads/files/landing/index.html"))
+DB_PATH = Path(os.getenv("DB_PATH", "/app/data/tess.db"))
+LANDING_PATH = Path(os.getenv("LANDING_PATH", "/app/landing/index.html"))
 
 app = FastAPI(title=APP_NAME, version=APP_VERSION)
 
@@ -252,6 +252,7 @@ def get_db_conn():
 
 
 def init_db():
+    DB_PATH.parent.mkdir(parents=True, exist_ok=True)
     conn = get_db_conn()
     conn.execute(
         """
